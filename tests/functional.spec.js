@@ -1,70 +1,103 @@
 import { test, expect } from '@playwright/test';
+import { faker } from '@faker-js/faker';
 import { MainPage } from '../pages/main.page';
+import { RegisterPage } from '../pages/register.page';
+import { EditorPage } from '../pages/editor.page';
 import { ArticlePage } from '../pages/article.page';
+import { SettingsPage } from '../pages/settings.page';
 
-// Тест 1: Главная страница содержит логотип conduit
-test('Главная страница содержит логотип conduit', async ({ page }) => {
-    // Инициализируем страничку
+const user = {
+    username: faker.internet.username().slice(0, 15),
+    email: faker.internet.email({ lastName: 'BIN', provider: 'robot.dev' }),
+    password: faker.internet.password({ length: 10 }),
+};
+
+test.beforeEach(async ({ page }) => {
     const main = new MainPage(page);
+    const register = new RegisterPage(page);
 
-    // Открываем главную страницу
     await main.goto();
-
-    // Проверяем что логотип виден
-    await expect(main.logo).toBeVisible();
+    await main.gotoRegister();
+    await register.signup(user);
+    await page.waitForURL('https://demo.realworld.show/');
 });
 
-// Тест 2: На главной странице есть список статей
-test('На главной странице отображаются статьи', async ({ page }) => {
-    // Инициализируем страничку
-    const main = new MainPage(page);
-
-    // Открываем главную страницу
-    await main.goto();
-
-    // Проверяем что первая статья видна
-    await expect(main.firstArticleTitle).toBeVisible();
-});
-
-// Тест 3: Можно открыть статью и увидеть её заголовок
-test('Можно открыть статью', async ({ page }) => {
-    // Инициализируем странички
-    const main = new MainPage(page);
+test('Пользователь может создать новую статью', async ({ page }) => {
+    const editor = new EditorPage(page);
     const article = new ArticlePage(page);
 
-    // Открываем главную страницу
-    await main.goto();
+    await editor.goto();
+    await editor.createArticle(
+        faker.lorem.sentence(),
+        faker.lorem.sentence(),
+        faker.lorem.paragraph()
+    );
 
-    // Нажимаем на первую статью
-    await main.openFirstArticle();
-
-    // Проверяем что заголовок статьи виден
     await expect(article.title).toBeVisible();
 });
 
-// Тест 4: Можно перейти на страницу Login
-test('Можно перейти на страницу Login', async ({ page }) => {
-    // Инициализируем страничку
-    const main = new MainPage(page);
+test('Пользователь может удалить свою статью', async ({ page }) => {
+    const editor = new EditorPage(page);
+    const article = new ArticlePage(page);
 
-    // Открываем главную страницу
-    await main.goto();
+    await editor.goto();
+    await editor.createArticle(
+        faker.lorem.sentence(),
+        faker.lorem.sentence(),
+        faker.lorem.paragraph()
+    );
 
-    // Нажимаем на кнопку Login
-    await main.gotoSignIn();
+    await article.deleteArticle();
 
-    // Проверяем что URL изменился на /login
-    await expect(page).toHaveURL(/#\/login/);
+    await expect(page).toHaveURL('https://demo.realworld.show/');
 });
 
-// Тест 5: В сайдбаре отображается облако тегов
-test('В сайдбаре отображается облако тегов', async ({ page }) => {
-    // Инициализируем страничку
-    const main = new MainPage(page);
+test('Пользователь может отредактировать свою статью', async ({ page }) => {
+    const editor = new EditorPage(page);
+    const article = new ArticlePage(page);
 
-    // Открываем главную страницу
-    await main.goto();
+    const newTitle = faker.lorem.words(3);
 
-    // Проверяем что первый тег виден
-    await expect(main.firstTag).toBeVisible();
+    await editor.goto();
+    await editor.createArticle(
+        faker.lorem.sentence(),
+        faker.lorem.sentence(),
+        faker.lorem.paragraph()
+    );
+
+    await article.editButton.click();
+    await editor.titleInput.clear();
+    await editor.titleInput.fill(newTitle);
+    await editor.publishButton.click();
+
+    await expect(article.title).toContainText(newTitle);
+});
+
+test('Пользователь может обновить bio в настройках', async ({ page }) => {
+    const settings = new SettingsPage(page);
+
+    const newBio = faker.lorem.sentence();
+
+    await settings.goto();
+    await settings.updateBio(newBio);
+
+    await expect(page).not.toHaveURL('https://demo.realworld.show/settings');
+});
+
+test('Пользователь может добавить комментарий к статье', async ({ page }) => {
+    const editor = new EditorPage(page);
+    const article = new ArticlePage(page);
+
+    const commentText = faker.lorem.sentence();
+
+    await editor.goto();
+    await editor.createArticle(
+        faker.lorem.sentence(),
+        faker.lorem.sentence(),
+        faker.lorem.paragraph()
+    );
+
+    await article.addComment(commentText);
+
+    await expect(page.locator('.card-text')).toContainText(commentText);
 });

@@ -1,18 +1,19 @@
 export class ArticlePage {
     constructor(page) {
-        // это браузер
         this.page = page;
-        // здесь мы описываем техническую реализацию страницы
-        // здесь все про элементы
-
-        // заголовок статьи
         this.title = page.locator('.article-page h1');
+        this.deleteButton = page.getByRole('button', { name: 'Delete Article' }).first();
+        this.editButton = page.getByRole('link', { name: 'Edit Article' }).first();
+        this.commentInput = page.getByPlaceholder('Write a comment...');
+        this.postCommentButton = page.getByRole('button', { name: 'Post Comment' });
     }
 
-    // Бизнес-сценарии на страничке
+    async deleteArticle() {
+        await this.deleteButton.click();
+    }
 
-    // проверить что заголовок статьи виден
-    async getTitleText() {
-        return this.title;
+    async addComment(text) {
+        await this.commentInput.fill(text);
+        await this.postCommentButton.click();
     }
 }
