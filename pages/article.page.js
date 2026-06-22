@@ -6,6 +6,7 @@ export class ArticlePage {
         this.editButton = page.getByRole('link', { name: 'Edit Article' }).first();
         this.commentInput = page.getByPlaceholder('Write a comment...');
         this.postCommentButton = page.getByRole('button', { name: 'Post Comment' });
+        this.commentText = page.locator('.card-text');
     }
 
     async deleteArticle() {

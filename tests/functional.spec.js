@@ -81,7 +81,8 @@ test('Пользователь может обновить bio в настрой
     await settings.goto();
     await settings.updateBio(newBio);
 
-    await expect(page).not.toHaveURL('https://demo.realworld.show/settings');
+    await settings.goto();
+    await expect(settings.bioInput).toHaveValue(newBio);
 });
 
 test('Пользователь может добавить комментарий к статье', async ({ page }) => {
@@ -99,5 +100,5 @@ test('Пользователь может добавить комментари�
 
     await article.addComment(commentText);
 
-    await expect(page.locator('.card-text')).toContainText(commentText);
+    await expect(article.commentText).toContainText(commentText);
 });
