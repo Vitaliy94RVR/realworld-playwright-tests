@@ -37,7 +37,16 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
+      name: 'api',
+      testDir: './tests/api',
+      use: {
+        baseURL: 'https://apichallenges.eviltester.com',
+      },
+    },
+    {
       name: 'chromium',
+      testDir: './tests',
+      testIgnore: '**/api/**',
       use: { ...devices['Desktop Chrome'] },
     },
 
