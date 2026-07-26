@@ -9,10 +9,4 @@ export class ChallengerController {
         this.guid = response.headers()['x-challenger'];
         return response;
     }
-
-    async getChallenges() {
-        return this.request.get('/challenges', {
-            headers: { 'X-CHALLENGER': this.guid },
-        });
-    }
 }

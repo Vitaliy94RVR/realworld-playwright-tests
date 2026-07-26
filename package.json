@@ -4,9 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "codegen": "npx playwright codegen",
     "test": "npx playwright test",
-    "code": "npx playwright codegen",
+    "test:tag": "npx playwright test --grep",
     "report": "npx playwright show-report",
     "ui": "npx playwright test --ui"
   },

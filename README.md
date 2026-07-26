@@ -2,6 +2,7 @@
 
 Тестовый проект для позиции **Junior API Automation Engineer**, реализующий автоматизированное тестирование публичного API [apichallenges.eviltester.com](https://apichallenges.eviltester.com) с использованием Playwright Test Runner.
 
+
 ## Стек технологий
 
 - **Playwright Test** (`@playwright/test`) — фреймворк для API-тестирования
@@ -24,9 +25,10 @@ const payload = new TodoBuilder()
 ```
 
 ### 2. Controller — `api/controllers/*.js`
-Инкапсулирует все HTTP-запросы к конкретной группе эндпоинтов:
+Инкапсулирует все HTTP-запросы к конкретной группе эндпоинтов. Каждый эндпоинт вынесен в отдельный контроллер:
 - `TodosController` — `/todos`, `/todos/:id`
-- `ChallengerController` — `/challenger`, `/challenges`
+- `ChallengerController` — `/challenger` (создание challenger-сессии)
+- `ChallengesController` — `/challenges` (список challenge-заданий)
 - `HeartbeatController` — `/heartbeat`
 
 Контроллеры не знают о тестовом фреймворке — только о том, как правильно сформировать запрос (заголовки, метод, тело).
@@ -37,6 +39,7 @@ const payload = new TodoBuilder()
 ```js
 test('...', async ({ api }) => {
   const response = await api.todos.getAll();
+  const challenges = await api.challenges.getAll();
 });
 ```
 
@@ -45,7 +48,7 @@ test('...', async ({ api }) => {
 ```
 api/
   builders/         # Builder — подготовка данных
-  controllers/       # Controller — работа с эндпоинтами
+  controllers/       # Controller — работа с эндпоинтами (по одному файлу на эндпоинт)
   fixtures/           # Facade — фикстура Playwright с готовой сессией
   constants/         # базовые константы API
 tests/
@@ -72,10 +75,17 @@ tests/
 | `@delete`  | 3  | мин. 3  ✅ |
 | `@options` | 1  | доп.    ✅ |
 
-Запуск тестов по тегу:
+Запуск тестов по тегу через npm-скрипт:
 
 ```bash
-npx playwright test --project=api --grep @post
+npm run test:tag @post
+npm run test:tag @get
+```
+
+Либо напрямую через Playwright:
+
+```bash
+npx playwright test --grep @post
 ```
 
 ## Валидация в каждом тесте
@@ -86,7 +96,7 @@ npx playwright test --project=api --grep @post
 
 ```bash
 npm install
-npx playwright test --project=api
+npm test
 ```
 
 Отчёт:

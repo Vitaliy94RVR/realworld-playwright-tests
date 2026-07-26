@@ -51,7 +51,7 @@ test.describe('GET /todos и связанные эндпоинты', () => {
     });
 
     test('GET /challenges возвращает список challenge-заданий @get', { tag: '@get' }, async ({ api }) => {
-        const response = await api.challenger.getChallenges();
+        const response = await api.challenges.getAll();
 
         expect(response.status()).toBe(200);
         const body = await response.json();
