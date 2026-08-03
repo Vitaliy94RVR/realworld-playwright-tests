@@ -1,23 +1,16 @@
-// todo
-const URL = 'https://realworld.qa.guru/';
+const URL = 'https://demo.realworld.show/';
 
 export class MainPage {
-    constructor (page) {
-        // это браузер
+    constructor(page) {
         this.page = page;
-        // здесь мы описываем техническую реализацию страницы
-        // здесь все про элементы
         this.signupButton = page.getByRole('link', { name: 'Sign up' });
     }
 
-    // Бизнес-сценарии на страничке
-    async gotoRegister()
-    {
-        await this.signupButton.click();
-    }
-    async goto ()
-    {
+    async goto() {
         await this.page.goto(URL);
     }
 
+    async gotoRegister() {
+        await this.signupButton.click();
+    }
 }
