@@ -1,13 +1,19 @@
 {
-  "name": "pw7",
+  "name": "pw7-diploma",
   "version": "1.0.0",
-  "description": "",
+  "description": "Дипломный проект: масштабируемый UI + API фреймворк на Playwright (POM + Facade + Builder)",
   "main": "index.js",
   "scripts": {
     "test": "npx playwright test",
+    "test:ui": "npx playwright test --project=ui",
+    "test:api": "npx playwright test --project=api",
     "test:tag": "npx playwright test --grep",
     "report": "npx playwright show-report",
-    "ui": "npx playwright test --ui"
+    "ui": "npx playwright test --ui",
+    "allure:generate": "npx allure generate allure-results --output allure-report",
+    "allure:open": "npx allure open allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "allure:upload": "bash scripts/allure-upload.sh"
   },
   "repository": {
     "type": "git",
@@ -24,6 +30,8 @@
   "devDependencies": {
     "@faker-js/faker": "^10.4.0",
     "@playwright/test": "^1.60.0",
-    "@types/node": "^25.7.0"
+    "@types/node": "^25.7.0",
+    "allure-playwright": "^3.10.2",
+    "dotenv": "^16.4.5"
   }
 }

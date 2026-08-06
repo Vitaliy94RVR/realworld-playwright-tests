@@ -1,21 +1,12 @@
-export const BASE_URL = 'https://apichallenges.eviltester.com';
+export const BASE_URL = 'https://restful-booker.herokuapp.com';
 
 export const ENDPOINTS = {
-    CHALLENGER: '/challenger',
-    CHALLENGES: '/challenges',
-    TODOS: '/todos',
-    TODO_BY_ID: (id) => `/todos/${id}`,
-    HEARTBEAT: '/heartbeat',
+    AUTH: '/auth',
+    BOOKING: '/booking',
+    BOOKING_BY_ID: (id) => `/booking/${id}`,
 };
 
-export const CONTENT_TYPE = {
-    JSON: 'application/json',
-    XML: 'application/xml',
-    TEXT: 'text/plain',
-};
-
-export const LIMITS = {
-    TITLE_MAX_LENGTH: 50,
-    DESCRIPTION_MAX_LENGTH: 200,
-    MAX_TODOS_COUNT: 20,
+export const AUTH_CREDENTIALS = {
+    username: 'admin',
+    password: 'password123',
 };

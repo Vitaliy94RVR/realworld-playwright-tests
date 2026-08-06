@@ -1,29 +1,27 @@
 import { test as base } from '@playwright/test';
-import { ChallengerController } from '../controllers/ChallengerController.js';
-import { ChallengesController } from '../controllers/ChallengesController.js';
-import { TodosController } from '../controllers/TodosController.js';
-import { HeartbeatController } from '../controllers/HeartbeatController.js';
+import { AuthController } from '../controllers/AuthController.js';
+import { BookingController } from '../controllers/BookingController.js';
 
 class ApiFacade {
     constructor(request) {
-        this.challenger = new ChallengerController(request);
-        this.challenges = new ChallengesController(request);
-        this.todos = new TodosController(request);
-        this.heartbeat = new HeartbeatController(request);
+        this.auth = new AuthController(request);
+        this.booking = new BookingController(request);
     }
 
-    async startSession() {
-        await this.challenger.create();
-        this.challenges.guid = this.challenger.guid;
-        this.todos.guid = this.challenger.guid;
-        this.heartbeat.guid = this.challenger.guid;
+    /**
+     * Получает токен авторизации и передаёт его в BookingController
+     * для последующих update/delete операций.
+     */
+    async authenticate() {
+        await this.auth.createToken();
+        this.booking.token = this.auth.token;
     }
 }
 
 export const test = base.extend({
     api: async ({ request }, use) => {
         const facade = new ApiFacade(request);
-        await facade.startSession();
+        await facade.authenticate();
         await use(facade);
     },
 });
