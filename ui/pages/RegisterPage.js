@@ -4,14 +4,14 @@ export class RegisterPage {
         this.usernameInput = page.getByPlaceholder('Username');
         this.emailInput = page.getByPlaceholder('Email');
         this.passwordInput = page.getByPlaceholder('Password');
-        this.signupButton = page.getByRole('button', { name: 'Sign up' });
+        this.signUpButton = page.getByRole('button', { name: 'Sign up' });
     }
 
-    async signup(user) {
-        const { email, password, username } = user;
+    async signUp(user) {
+        const { username, email, password } = user;
         await this.usernameInput.fill(username);
         await this.emailInput.fill(email);
         await this.passwordInput.fill(password);
-        await this.signupButton.click();
+        await this.signUpButton.click();
     }
 }

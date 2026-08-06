@@ -6,3 +6,15 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Allure
+allure-report/
+allure-results/
+allurectl
+
+# Env secrets
+.env
+
+# macOS
+.DS_Store
+**/.DS_Store
