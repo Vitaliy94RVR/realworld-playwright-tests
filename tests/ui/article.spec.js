@@ -1,6 +1,5 @@
 import { test, expect } from '../../ui/fixtures/ui.fixtures.js';
-import { ArticleBuilder } from '../../ui/builders/ArticleBuilder.js';
-import { CommentBuilder } from '../../ui/builders/CommentBuilder.js';
+import { ArticleBuilder, CommentBuilder } from '../../ui/builders';
 import { BASE_URL } from '../../ui/constants/ui.constants.js';
 
 test.describe('Управление статьями', () => {
@@ -9,8 +8,19 @@ test.describe('Управление статьями', () => {
 
         const articlePage = await ui.articles.publishArticle(article);
 
+        // Поля, отображаемые на странице статьи, проверяем прямо на ней.
         await expect(articlePage.title).toBeVisible();
-        await expect(articlePage.title).toContainText(article.title);
+        await expect(articlePage.title).toHaveText(article.title);
+        await expect(articlePage.body).toHaveText(article.body);
+
+        // description на странице статьи не отображается вовсе, поэтому проверяем
+        // сохранённое значение в форме редактирования: она заполняется данными
+        // с бэкенда, что даёт детерминированную сверку без зависимости от ленты.
+        const editorPage = await ui.articles.openEditorForCurrentArticle();
+
+        await expect(editorPage.titleInput).toHaveValue(article.title);
+        await expect(editorPage.descriptionInput).toHaveValue(article.description);
+        await expect(editorPage.bodyInput).toHaveValue(article.body);
     });
 
     test('Пользователь может удалить свою статью', async ({ ui, registeredUser, page }) => {

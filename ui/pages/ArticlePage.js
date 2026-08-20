@@ -2,6 +2,8 @@ export class ArticlePage {
     constructor(page) {
         this.page = page;
         this.title = page.locator('.article-page h1');
+        // Тело статьи рендерится как markdown-контент внутри блока .article-content.
+        this.body = page.locator('.article-content');
         this.deleteButton = page.getByRole('button', { name: 'Delete Article' }).first();
         this.editButton = page.getByRole('link', { name: 'Edit Article' }).first();
         this.commentInput = page.getByPlaceholder('Write a comment...');

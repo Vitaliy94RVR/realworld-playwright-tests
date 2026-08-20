@@ -1,6 +1,5 @@
 import { test as base } from '@playwright/test';
-import { AuthController } from '../controllers/AuthController.js';
-import { BookingController } from '../controllers/BookingController.js';
+import { AuthController, BookingController } from '../controllers';
 
 class ApiFacade {
     constructor(request) {

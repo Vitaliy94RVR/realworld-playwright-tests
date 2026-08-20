@@ -1,5 +1,4 @@
-import { EditorPage } from '../pages/EditorPage.js';
-import { ArticlePage } from '../pages/ArticlePage.js';
+import { EditorPage, ArticlePage } from '../pages';
 
 export class ArticleFacade {
     constructor(page) {
@@ -24,6 +23,17 @@ export class ArticleFacade {
     async publishAndDeleteArticle(article) {
         await this.publishArticle(article);
         await this.articlePage.delete();
+    }
+
+    /**
+     * Открывает форму редактирования уже открытой статьи.
+     * Форма заполняется сохранёнными на бэкенде значениями, что позволяет
+     * детерминированно проверить поля, не отображаемые на странице статьи
+     * (в частности description).
+     */
+    async openEditorForCurrentArticle() {
+        await this.articlePage.edit();
+        return this.editorPage;
     }
 
     /**

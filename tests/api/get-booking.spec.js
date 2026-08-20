@@ -1,5 +1,5 @@
 import { test, expect } from '../../api/fixtures/api.fixtures.js';
-import { BookingBuilder } from '../../api/builders/BookingBuilder.js';
+import { BookingBuilder } from '../../api/builders';
 
 test.describe('GET /booking и связанные эндпоинты', () => {
     test('GET /booking/:id возвращает данные ранее созданного бронирования @get', { tag: '@get' }, async ({ api }) => {
@@ -11,8 +11,8 @@ test.describe('GET /booking и связанные эндпоинты', () => {
 
         expect(response.status()).toBe(200);
         const body = await response.json();
-        expect(body.firstname).toBe('Иван');
-        expect(body.lastname).toBe(payload.lastname);
+        // Сверяем ВСЕ поля payload, а не только часть из них.
+        expect(body).toMatchObject(payload);
     });
 
     test('GET /booking/:id возвращает 404 для несуществующего id @get', { tag: '@get' }, async ({ api }) => {

@@ -13,6 +13,8 @@ jobs:
     env:
       UI_BASE_URL: ${{ secrets.UI_BASE_URL || 'https://demo.realworld.show/' }}
       API_BASE_URL: ${{ secrets.API_BASE_URL || 'https://restful-booker.herokuapp.com' }}
+      API_USERNAME: ${{ secrets.API_USERNAME }}
+      API_PASSWORD: ${{ secrets.API_PASSWORD }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       ALLURE_ENDPOINT: ${{ secrets.ALLURE_ENDPOINT }}

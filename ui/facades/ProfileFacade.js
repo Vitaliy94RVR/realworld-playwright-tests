@@ -1,4 +1,4 @@
-import { SettingsPage } from '../pages/SettingsPage.js';
+import { SettingsPage } from '../pages';
 
 export class ProfileFacade {
     constructor(page) {

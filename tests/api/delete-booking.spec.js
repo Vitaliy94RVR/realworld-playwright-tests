@@ -1,5 +1,5 @@
 import { test, expect } from "../../api/fixtures/api.fixtures.js";
-import { BookingBuilder } from "../../api/builders/BookingBuilder.js";
+import { BookingBuilder } from "../../api/builders";
 
 test.describe("DELETE /booking/:id", () => {
   test(

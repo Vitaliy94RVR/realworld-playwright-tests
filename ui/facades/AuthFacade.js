@@ -1,5 +1,4 @@
-import { MainPage } from "../pages/MainPage.js";
-import { RegisterPage } from "../pages/RegisterPage.js";
+import { MainPage, RegisterPage } from "../pages";
 import { BASE_URL } from "../constants/ui.constants.js";
 
 export class AuthFacade {

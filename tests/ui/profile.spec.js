@@ -1,5 +1,5 @@
 import { test, expect } from '../../ui/fixtures/ui.fixtures.js';
-import { ProfileBuilder } from '../../ui/builders/ProfileBuilder.js';
+import { ProfileBuilder } from '../../ui/builders';
 
 test.describe('Настройки профиля', () => {
     test('Пользователь может обновить bio в настройках', async ({ ui, registeredUser }) => {

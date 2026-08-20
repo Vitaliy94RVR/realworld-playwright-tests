@@ -1,4 +1,4 @@
-import { AUTH_CREDENTIALS } from '../constants/api.constants.js';
+import { AUTH_CREDENTIALS, ENDPOINTS } from '../constants';
 
 export class AuthController {
     constructor(request) {
@@ -11,7 +11,7 @@ export class AuthController {
      * Токен нужен для update/delete бронирований.
      */
     async createToken(credentials = AUTH_CREDENTIALS) {
-        const response = await this.request.post('/auth', { data: credentials });
+        const response = await this.request.post(ENDPOINTS.AUTH, { data: credentials });
         const body = await response.json();
         this.token = body.token;
         return response;

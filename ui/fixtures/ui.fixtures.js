@@ -1,6 +1,6 @@
 import { test as base } from '@playwright/test';
-import { UiFacade } from '../facades/UiFacade.js';
-import { UserBuilder } from '../builders/UserBuilder.js';
+import { UiFacade } from '../facades';
+import { UserBuilder } from '../builders';
 
 export const test = base.extend({
     ui: async ({ page }, use) => {

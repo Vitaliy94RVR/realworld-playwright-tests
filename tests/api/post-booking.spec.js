@@ -1,5 +1,5 @@
 import { test, expect } from '../../api/fixtures/api.fixtures.js';
-import { BookingBuilder } from '../../api/builders/BookingBuilder.js';
+import { BookingBuilder } from '../../api/builders';
 
 test.describe('POST /booking', () => {
     test('POST /booking создаёт новое бронирование со статусом 200 @post', { tag: '@post' }, async ({ api }) => {
@@ -14,8 +14,7 @@ test.describe('POST /booking', () => {
         expect(response.status()).toBe(200);
         const body = await response.json();
         expect(body).toHaveProperty('bookingid');
-        expect(body.booking.firstname).toBe('Пётр');
-        expect(body.booking.lastname).toBe('Иванов');
-        expect(body.booking.totalprice).toBe(500);
+        // Сверяем ВСЕ поля payload, а не только часть из них.
+        expect(body.booking).toMatchObject(payload);
     });
 });

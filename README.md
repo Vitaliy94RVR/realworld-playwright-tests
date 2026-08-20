@@ -41,19 +41,17 @@ test('Пользователь может создать новую статью
 
 ```
 ui/
-  pages/        # Page Object Model — по одному файлу на страницу
-  builders/     # Builder — UserBuilder, ArticleBuilder, CommentBuilder, ProfileBuilder
-  facades/      # Facade — AuthFacade, ArticleFacade, ProfileFacade, общий UiFacade
+  pages/        # Page Object Model — по одному файлу на страницу + index.js (barrel)
+  builders/     # Builder — UserBuilder, ArticleBuilder, CommentBuilder, ProfileBuilder + index.js
+  facades/      # Facade — AuthFacade, ArticleFacade, ProfileFacade, общий UiFacade + index.js
   fixtures/     # фикстура Playwright с готовым UiFacade и зарегистрированным пользователем
   constants/    # базовые константы (baseURL, роуты)
-  index.js      # barrel-экспорт всего модуля
 
 api/
-  builders/     # Builder — BookingBuilder
-  controllers/  # Controller — AuthController, BookingController
+  builders/     # Builder — BookingBuilder + index.js
+  controllers/  # Controller — AuthController, BookingController + index.js
   fixtures/     # Facade — ApiFacade с готовой auth-сессией (токен для update/delete)
-  constants/    # базовые константы API
-  index.js      # barrel-экспорт всего модуля
+  constants/    # базовые константы API (эндпоинты, креды) + index.js
 
 tests/
   ui/
@@ -84,11 +82,13 @@ cp .env.example .env
 ```
 UI_BASE_URL=https://demo.realworld.show/
 API_BASE_URL=https://restful-booker.herokuapp.com
+API_USERNAME=admin
+API_PASSWORD=password123
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 ```
 
-> Секреты (токены, пароли) никогда не хранятся в коде — только в `.env`, который не коммитится в репозиторий.
+> Секреты (токены, пароли) никогда не хранятся в коде — только в `.env`, который не коммитится в репозиторий. Учётные данные для `POST /auth` читаются из `API_USERNAME` / `API_PASSWORD`; в качестве fallback используются публичные демо-креды Restful-booker из его официальной документации, чтобы проект запускался без предварительной настройки.
 
 ## Запуск тестов
 
@@ -220,8 +220,6 @@ TELEGRAM_CHAT_ID=123456789
 
 **Ссылка на прогоны:** [Actions репозитория](https://github.com/Vitaliy94RVR/realworld-playwright-tests/actions)
 
-![Успешный прогон в GitHub Actions](docs/screenshots/github-actions.png)
-
 ### Настройка GitHub Secrets
 
 Чтобы CI мог отправлять результаты в TestOps и Telegram, в репозитории (Settings → Secrets and variables → Actions → New repository secret) нужно добавить:
@@ -233,6 +231,8 @@ TELEGRAM_CHAT_ID=123456789
 | `ALLURE_TOKEN` | API-токен из TestOps |
 | `TELEGRAM_BOT_TOKEN` | токен бота из `@BotFather` |
 | `TELEGRAM_CHAT_ID` | ID чата для уведомлений |
+| `API_USERNAME` | логин для `POST /auth` (опционально) |
+| `API_PASSWORD` | пароль для `POST /auth` (опционально) |
 
 ## Конфигурация
 
