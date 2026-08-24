@@ -1,20 +1,24 @@
-import { test, expect } from '../../api/fixtures/api.fixtures.js';
-import { BookingBuilder } from '../../api/builders';
+import { test, expect } from "../../api/fixtures";
+import { BookingBuilder } from "../../api/builders";
 
-test.describe('POST /booking', () => {
-    test('POST /booking создаёт новое бронирование со статусом 200 @post', { tag: '@post' }, async ({ api }) => {
-        const payload = new BookingBuilder()
-            .withFirstname('Пётр')
-            .withLastname('Иванов')
-            .withTotalPrice(500)
-            .build();
+test.describe("POST /booking", () => {
+  test(
+    "POST /booking создаёт новое бронирование со статусом 200 @post",
+    { tag: "@post" },
+    async ({ api }) => {
+      const payload = new BookingBuilder()
+        .withFirstname("Пётр")
+        .withLastname("Иванов")
+        .withTotalPrice(500)
+        .build();
 
-        const response = await api.booking.create(payload);
+      const response = await api.booking.create(payload);
 
-        expect(response.status()).toBe(200);
-        const body = await response.json();
-        expect(body).toHaveProperty('bookingid');
-        // Сверяем ВСЕ поля payload, а не только часть из них.
-        expect(body.booking).toMatchObject(payload);
-    });
+      expect(response.status()).toBe(200);
+      const body = await response.json();
+      expect(body).toHaveProperty("bookingid");
+      // Сверяем ВСЕ поля payload, а не только часть из них.
+      expect(body.booking).toMatchObject(payload);
+    },
+  );
 });

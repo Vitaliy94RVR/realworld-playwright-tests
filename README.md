@@ -23,34 +23,43 @@ const booking = new BookingBuilder().withTotalPrice(500).build();
 ```
 
 ### 3. Facade (через фикстуры) — `ui/facades/*.js`, `api/fixtures/api.fixtures.js`
-Фасады инкапсулируют целые бизнес-сценарии в **одном публичном методе** (например, «зарегистрировать пользователя», «опубликовать статью и удалить её»). Фасады никогда не создаются в тестах вручную (`new Facade(...)`) — только через фикстуру:
+Фасад — это **реестр Page Object'ов (или контроллеров) плюс, опционально, один метод**, который координирует то, чего сами Page Object'ы/контроллеры поодиночке не умеют (например, `ApiFacade.authenticate()` передаёт токен из `AuthController` в `BookingController`; `ArticleFacade.publishArticle()` скрывает переход на страницу редактора и заполнение формы, возвращая другой Page Object — `ArticlePage`, к которому у теста иначе не было бы доступа).
+
+Фасад **не** склеивает несколько самостоятельных бизнес-действий в один метод (нет `publishAndDeleteArticle`, `publishAndEditTitle` и т.п.) — такая склейка Arrange и Act лишила бы тест доступа к промежуточному состоянию. Композиция шагов сценария — ответственность теста, который обращается к Page Object'ам через публичные свойства фасада (`ui.articles.articlePage`, `ui.articles.editorPage`):
 
 ```js
-test('Пользователь может создать новую статью', async ({ ui, registeredUser }) => {
+test('Пользователь может удалить свою статью', async ({ ui, registeredUser, page }) => {
   const article = new ArticleBuilder().build();
 
+  // Arrange: статья опубликована — промежуточное состояние доступно тесту.
   const articlePage = await ui.articles.publishArticle(article);
+  await expect(articlePage.title).toHaveText(article.title);
 
-  await expect(articlePage.title).toContainText(article.title);
+  // Act: удаление.
+  await articlePage.delete();
+
+  await expect(page).toHaveURL(BASE_URL);
 });
 ```
 
-Фасады и Page Object'ы никогда не содержат `expect(...)` — вся проверка бизнес-логики находится в тестах.
+Фасады никогда не создаются в тестах вручную (`new Facade(...)`) — только через фикстуру. Фасады и Page Object'ы никогда не содержат `expect(...)` — вся проверка бизнес-логики находится в тестах.
 
 ## Структура проекта
+
+Каждая папка-слой (`pages/`, `builders/`, `facades/`, `fixtures/`, `controllers/`, `constants/` — и в `ui/`, и в `api/`) имеет собственный `index.js` (barrel). Правило единое для всего проекта: **вход в папку — только через `index.js`, импорт без указания конкретного файла** (`from '../builders'`, а не `from '../builders/ArticleBuilder.js'`). Единственное исключение — импорты между соседними файлами *внутри одной и той же* папки (например, `UiFacade.js` импортирует `AuthFacade.js` напрямую, а не через свой же `index.js`, чтобы не создавать циклическую зависимость) — там путь указывается с расширением `.js`, как того требует ESM Node.js.
 
 ```
 ui/
   pages/        # Page Object Model — по одному файлу на страницу + index.js (barrel)
   builders/     # Builder — UserBuilder, ArticleBuilder, CommentBuilder, ProfileBuilder + index.js
   facades/      # Facade — AuthFacade, ArticleFacade, ProfileFacade, общий UiFacade + index.js
-  fixtures/     # фикстура Playwright с готовым UiFacade и зарегистрированным пользователем
+  fixtures/     # фикстура Playwright с готовым UiFacade и зарегистрированным пользователем + index.js
   constants/    # базовые константы (baseURL, роуты)
 
 api/
   builders/     # Builder — BookingBuilder + index.js
   controllers/  # Controller — AuthController, BookingController + index.js
-  fixtures/     # Facade — ApiFacade с готовой auth-сессией (токен для update/delete)
+  fixtures/     # Facade — ApiFacade с готовой auth-сессией (токен для update/delete) + index.js
   constants/    # базовые константы API (эндпоинты, креды) + index.js
 
 tests/

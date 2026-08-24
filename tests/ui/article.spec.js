@@ -1,4 +1,4 @@
-import { test, expect } from '../../ui/fixtures/ui.fixtures.js';
+import { test, expect } from '../../ui/fixtures';
 import { ArticleBuilder, CommentBuilder } from '../../ui/builders';
 import { BASE_URL } from '../../ui/constants/ui.constants.js';
 
@@ -16,7 +16,8 @@ test.describe('Управление статьями', () => {
         // description на странице статьи не отображается вовсе, поэтому проверяем
         // сохранённое значение в форме редактирования: она заполняется данными
         // с бэкенда, что даёт детерминированную сверку без зависимости от ленты.
-        const editorPage = await ui.articles.openEditorForCurrentArticle();
+        await ui.articles.articlePage.edit();
+        const editorPage = ui.articles.editorPage;
 
         await expect(editorPage.titleInput).toHaveValue(article.title);
         await expect(editorPage.descriptionInput).toHaveValue(article.description);
@@ -26,7 +27,12 @@ test.describe('Управление статьями', () => {
     test('Пользователь может удалить свою статью', async ({ ui, registeredUser, page }) => {
         const article = new ArticleBuilder().build();
 
-        await ui.articles.publishAndDeleteArticle(article);
+        // Arrange: статья опубликована — промежуточное состояние доступно тесту.
+        const articlePage = await ui.articles.publishArticle(article);
+        await expect(articlePage.title).toHaveText(article.title);
+
+        // Act: удаление.
+        await articlePage.delete();
 
         await expect(page).toHaveURL(BASE_URL);
     });
@@ -35,7 +41,12 @@ test.describe('Управление статьями', () => {
         const article = new ArticleBuilder().build();
         const newTitle = new ArticleBuilder().build().title;
 
-        const articlePage = await ui.articles.publishAndEditTitle(article, newTitle);
+        // Arrange: статья опубликована.
+        const articlePage = await ui.articles.publishArticle(article);
+
+        // Act: редактирование заголовка.
+        await articlePage.edit();
+        await ui.articles.editorPage.updateTitle(newTitle);
 
         await expect(articlePage.title).toContainText(newTitle);
     });
@@ -44,7 +55,8 @@ test.describe('Управление статьями', () => {
         const article = new ArticleBuilder().build();
         const comment = new CommentBuilder().build();
 
-        const articlePage = await ui.articles.publishArticleWithComment(article, comment);
+        const articlePage = await ui.articles.publishArticle(article);
+        await articlePage.addComment(comment);
 
         await expect(articlePage.commentText).toContainText(comment.text);
     });

@@ -1,4 +1,4 @@
-import { test, expect } from "../../api/fixtures/api.fixtures.js";
+import { test, expect } from "../../api/fixtures";
 import { BookingBuilder } from "../../api/builders";
 
 test.describe("DELETE /booking/:id", () => {

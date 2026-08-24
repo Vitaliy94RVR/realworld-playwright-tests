@@ -1,4 +1,4 @@
-import { test, expect } from '../../ui/fixtures/ui.fixtures.js';
+import { test, expect } from '../../ui/fixtures';
 import { ProfileBuilder } from '../../ui/builders';
 
 test.describe('Настройки профиля', () => {
